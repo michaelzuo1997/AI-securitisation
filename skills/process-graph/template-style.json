@@ -1,0 +1,52 @@
+{
+  "font": {
+    "body": "'GT America', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+    "title": "'Financier Display', Georgia, 'Times New Roman', serif",
+    "size": 13,
+    "labelSize": 11,
+    "titleSize": 22
+  },
+  "color": {
+    "bg": "#ffffff",
+    "ink": "#272829",
+    "muted": "#55565a",
+    "primary": "#0a1264",
+    "accent": "#005eff",
+    "accentSoft": "#e5efff",
+    "tint": "#ccdfff",
+    "panel": "#f2f4f8",
+    "border": "#c8c9c7",
+    "secondary": "#3b4183",
+    "alert": "#ba0c2f",
+    "decision": "#fff6cc"
+  },
+  "shape": {
+    "radius": 2,
+    "stroke": 1.5,
+    "nodeW": 156,
+    "nodeH": 56,
+    "gapX": 120,
+    "gapY": 36,
+    "pad": 32
+  },
+  "waterfall": {
+    "card":    { "w": 280, "parW": 180, "head": 40, "foot": 24 },
+    "diamond": { "w": 260, "h": 132 },
+    "exit":    { "w": 180, "h": 48, "gap": 56 },
+    "event":   { "w": 176, "h": 52, "lane": 28, "gap": 48 },
+    "check":   { "w": 280, "h": 40, "fill": "bg", "stroke": "accent", "text": "primary" },
+    "notes":   { "w": 340, "gap": 48 },
+    "gap": 30
+  },
+  "units": {
+    "service":  { "fill": "primary",    "text": "bg" },
+    "store":    { "fill": "accentSoft", "text": "primary", "stroke": "accent" },
+    "queue":    { "fill": "bg",         "text": "primary", "stroke": "primary" },
+    "job":      { "fill": "secondary",  "text": "bg",      "bar": "accent" },
+    "external": { "fill": "bg",         "text": "muted",   "stroke": "border", "dash": true },
+    "actor":    { "fill": "accent",     "text": "bg" }
+  },
+  "edge":  { "color": "secondary", "async": "accent", "label": "muted", "width": 1.25, "corner": 8, "arrow": 7 },
+  "group": { "fill": "panel", "stroke": "tint", "label": "primary" },
+  "title": { "color": "primary", "rule": "accent" }
+}
