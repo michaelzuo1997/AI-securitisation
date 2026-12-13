@@ -1,0 +1,45 @@
+type waterfall
+title Example income waterfall
+
+pool inc Available income
+if enf Default and security enforced?
+  exit Enforcement waterfall applies instead
+end
+
+section sen Senior payments (a)–(d)
+  if elect Manager chooses to pay?
+    pay a (a) Nominal distribution -> Unitholders
+  end
+  par b (b)
+    pay b1 (b)(i) Taxes -> tax authority
+    pay b2 (b)(ii) Trustee fee -> Trustee
+    pay b3 (b)(iii) Servicer fee -> Servicer
+  end
+  par c (c)
+    if brk Break costs, with counterparty at fault?
+      exit Those costs wait until (f)
+    else all other amounts
+      pay c1 (c)(i) Net swap amount -> Swap provider
+    end
+    pay c2 (c)(ii) Liquidity fees -> Liquidity provider
+  end
+  pay d (d) Class A interest -> Class A Noteholders
+end
+
+section jun Junior payments (e)–(g)
+  if trig Performance test met?
+    pay e1 (e) Class B interest -> Class B Noteholders
+  else
+    pay e2 (e) Reserve top-up => Reserve account
+  end
+  pay f (f) Remaining break costs -> Swap provider
+  pay g (g) Surplus -> Unitholders
+end
+
+event eod Event of Default
+event ter Swap terminated
+event los Losses above limit
+eod ..> enf
+ter ..> brk
+los ..> trig
+d ..> eod : unpaid

@@ -1,0 +1,16 @@
+title Order service architecture
+dir LR
+web   [actor]    Web client
+gw    [service]  API gateway
+ord   [service]  Order service
+bus   [queue]    Order events
+db    [store]    Orders DB
+bill  [job]      Billing worker
+pay   [external] Payment provider
+web -> gw : HTTPS
+gw -> ord : REST
+ord -> db
+ord ..> bus
+bus ..> bill
+bill -> pay : charges
+group "Cloud VPC": gw ord bus db bill

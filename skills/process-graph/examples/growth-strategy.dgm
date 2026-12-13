@@ -1,0 +1,16 @@
+title Growth strategy: prospect intelligence pipeline
+dir LR
+src   [external] Firmographic data
+crm   [store]    CRM accounts
+er    [job]      Entity resolution
+enr   [service]  Enrichment API
+score [job]      Propensity scoring
+lists [store]    Prospect segments
+rep   [actor]    Sales team
+src -> er
+crm -> er : matches
+er -> enr : resolved entities
+enr -> score : features
+score -> lists : ranks
+lists ..> rep : weekly push
+group "Data platform": er enr score lists
